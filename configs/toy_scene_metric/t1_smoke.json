@@ -1,0 +1,52 @@
+{
+  "seed": 0,
+  "cpu_threads": 4,
+  "horizon": 8,
+  "scene": {
+    "bounds": [0.0, 1.0],
+    "robot_radius": 0.015,
+    "start_low": [0.09, 0.2],
+    "start_high": [0.18, 0.8],
+    "goal_low": [0.82, 0.2],
+    "goal_high": [0.91, 0.8],
+    "min_obstacles": 1,
+    "max_obstacles": 3,
+    "center_low": [0.3, 0.2],
+    "center_high": [0.7, 0.8],
+    "obstacle_radius": [0.065, 0.105]
+  },
+  "planner": {"grid_size": 41, "margin": 0.025, "step_size": 0.035},
+  "splits": {
+    "train": {"seed": 1101, "count": 512},
+    "validation": {"seed": 2202, "count": 64},
+    "test": {"seed": 3303, "count": 32}
+  },
+  "shifted": {
+    "levels": [0.0, 0.5, 1.0, 2.0],
+    "distance_definition": "obstacle center to obstacle-free reference route, in obstacle radii",
+    "validation": {"seed": 4404, "count": 32},
+    "test": {"seed": 5505, "count": 32}
+  },
+  "path": {"source": "linear", "knots": 9},
+  "model": {"hidden_dim": 192, "depth": 3},
+  "training": {
+    "steps": 4000,
+    "batch_size": 256,
+    "learning_rate": 0.0015,
+    "weight_decay": 0.0001,
+    "max_grad_norm": 5.0,
+    "log_every": 250,
+    "validation_pairs": 2048
+  },
+  "evaluation": {
+    "euler_steps": [1, 2, 5, 10],
+    "probe_times": [0.25, 0.5, 0.75],
+    "affected_pair_probe_times": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+    "execute_steps": 4,
+    "max_steps": 100,
+    "goal_tolerance": 0.04,
+    "train_layouts": 32,
+    "validation_layouts": 32,
+    "reference_diagnostic_pairs": 512
+  }
+}

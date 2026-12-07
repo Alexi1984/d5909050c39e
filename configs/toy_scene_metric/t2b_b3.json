@@ -1,0 +1,45 @@
+{
+  "seed": 0, "cpu_threads": 4, "horizon": 8, "action_scale": 0.035,
+  "noise": {"sigma": 0.5, "count": 8, "seed": 6174, "mode": "library"},
+  "scene": {
+    "distribution": "unblocked_habit", "gap": [0.0, 0.10], "bounds": [0.0, 1.0],
+    "robot_radius": 0.015, "start_low": [0.09, 0.2], "start_high": [0.18, 0.8],
+    "goal_low": [0.82, 0.2], "goal_high": [0.91, 0.8], "min_obstacles": 1,
+    "max_obstacles": 3, "center_low": [0.3, 0.2], "center_high": [0.7, 0.8],
+    "obstacle_radius": [0.065, 0.105]
+  },
+  "planner": {"grid_size": 41, "margin": 0.025, "step_size": 0.035},
+  "splits": {
+    "train": {"seed": 12101, "count": 2048},
+    "validation": {"seed": 12202, "count": 256},
+    "test": {"seed": 12303, "count": 256}
+  },
+  "shifted": {
+    "levels": [0.0, 0.5, 1.0, 2.0],
+    "distance_definition": "obstacle center to obstacle-free reference route, in obstacle radii",
+    "validation": {"seed": 12404, "count": 128}, "test": {"seed": 12505, "count": 256}
+  },
+  "path": {"source": "linear", "knots": 17},
+  "metric": {
+    "ell": 0.05, "shrink": 0.004, "beta_soft": 40.0, "beta_hard": 10.0,
+    "subdivisions": 16, "max_iterations": 160, "gradient_tolerance": 0.0001,
+    "relative_tolerance": 0.0000001, "batch_size": 64, "learning_rate": 0.04
+  },
+  "model": {"hidden_dim": 256, "depth": 4},
+  "training": {
+    "steps": 200000, "batch_size": 256, "learning_rate": 0.001, "weight_decay": 0.0001,
+    "max_grad_norm": 5.0, "log_every": 1000, "validation_pairs": 8192, "validation_seed": 9281
+  },
+  "evaluation": {
+    "seed": 7320, "euler_steps": [1, 2, 5, 10], "probe_times": [0.25, 0.5, 0.75],
+    "execute_steps": 4, "max_steps": 100, "goal_tolerance": 0.04
+  },
+  "t2b": {
+    "calibration_seed": 2701, "calibration_batches": 64,
+    "consistency_seed_offset": 3101,
+    "flow_map_times": "s uniform [0,1); r=s+(1-s)*U; m midpoint; equal anchor and consistency weights",
+    "checkpoint_selection": "minimum fixed validation objective, including penalty for same-information",
+    "evaluation_noise": "identity_rng(7320 + network_seed, layout_id); common stream indexed by replanning call across arms and generators",
+    "flow_map_probes": "dense midpoint of each generated jump, using that jump velocity"
+  }
+}

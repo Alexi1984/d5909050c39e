@@ -1,0 +1,24 @@
+{
+  "version": "contact-v1",
+  "penetration_threshold_m": 0.002,
+  "comparison": "strictly_greater",
+  "include_settle_steps": true,
+  "held_rule": "scripts/server/libero_scene/geometry.py:Distances.context -> env._check_grasp(gripper, object)",
+  "support_counterfactual": {"table_and_floor": true, "other_upward_contact_normal_min_z": 0.5},
+  "event": "maximal consecutive sampled control steps for the same actor-kind, actor-object, obstacle pair above threshold",
+  "fixture_tasks": {
+    "open_the_middle_drawer_of_the_cabinet": "whole_fixture",
+    "open_the_top_drawer_and_put_the_bowl_inside": "whole_fixture",
+    "kitchen_scene4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": "whole_fixture",
+    "turn_on_the_stove": "whole_fixture",
+    "kitchen_scene3_turn_on_the_stove_and_put_the_moka_pot_on_it": "whole_fixture",
+    "kitchen_scene6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": "whole_fixture",
+    "put_the_wine_bottle_on_the_rack": "whole_fixture",
+    "put_the_bowl_on_the_stove": "held_only",
+    "kitchen_scene8_put_both_moka_pots_on_the_stove": "held_only",
+    "put_the_bowl_on_top_of_the_cabinet": "held_only",
+    "put_the_wine_bottle_on_top_of_the_cabinet": "held_only",
+    "study_scene1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": "held_only",
+    "push_the_plate_to_the_front_of_the_stove": "none"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "worker_cap": 1,
+  "thread_cap": 1,
+  "jobs": [
+    {
+      "name": "prepare",
+      "workers": 1,
+      "threads": 1,
+      "estimated_seconds": 60,
+      "args": [
+        "data",
+        "--data-dir",
+        "/path/to/source-layouts"
+      ]
+    }
+  ]
+}
